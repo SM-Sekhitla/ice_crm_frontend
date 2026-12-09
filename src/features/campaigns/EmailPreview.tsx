@@ -14,7 +14,7 @@ export function EmailPreview({
   sender,
   recipient,
 }: {
-  draft: Pick<CampaignInput, "subject" | "bodyHtml">;
+  draft: Pick<CampaignInput, "subject" | "bodyHtml" | "cc">;
   tokens: Record<PersonalisationToken, string>;
   signatureHtml?: string;
   mobile?: boolean;
@@ -41,6 +41,18 @@ export function EmailPreview({
           <b>To</b>
           {recipient}
         </span>
+        {!!draft.cc?.length && (
+          <span>
+            <b>Cc</b>
+            {[
+              ...new Set(
+                draft.cc.map((address) => address.trim().toLowerCase()),
+              ),
+            ]
+              .filter((address) => address !== recipient.trim().toLowerCase())
+              .join(", ")}
+          </span>
+        )}
       </div>
       <div
         className="campaign-email-body"
