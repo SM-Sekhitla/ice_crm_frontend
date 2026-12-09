@@ -1,3 +1,4 @@
+import { CopyRecipients } from "./CopyRecipients";
 import { embeddedEmailImages } from "../../lib/email-images";
 import { SignatureManager } from "../signatures/SignatureManager";
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -64,6 +65,8 @@ export function CampaignWizard({
   const start = initial
     ? {
         name: initial.name,
+        cc: initial.cc ?? [],
+        bcc: initial.bcc ?? [],
         description: initial.description,
         productId: initial.productId,
         type: initial.type,
@@ -698,6 +701,26 @@ export function CampaignWizard({
                     placeholder="A better way forward for {{company_name}}"
                   />
                 </label>
+                <div className="form-grid">
+                  <CopyRecipients
+                    label="CC"
+                    addresses={draft.cc ?? []}
+                    onChange={(value) => update("cc", value)}
+                  />
+                  <CopyRecipients
+                    label="BCC"
+                    addresses={draft.bcc ?? []}
+                    onChange={(value) => update("bcc", value)}
+                  />
+                </div>
+                {!!((draft.cc?.length ?? 0) + (draft.bcc?.length ?? 0)) && (
+                  <p className="callout">
+                    Each CC/BCC address receives a copy of every personalised
+                    email. {eligible.length} selected recipients means up to{" "}
+                    {eligible.length} copies per address. CC addresses are
+                    visible to recipients.
+                  </p>
+                )}
                 <div className="campaign-message-label">Email message *</div>
                 <Suspense
                   fallback={
@@ -1032,6 +1055,19 @@ export function CampaignWizard({
             </span>
             <span>Sender: {sender?.email ?? "Not selected"}</span>
             <span>Subject: {draft.subject}</span>
+            {!!draft.cc?.length && <span>CC: {draft.cc.join(", ")}</span>}
+            {!!draft.bcc?.length && (
+              <span>BCC: {draft.bcc.join(", ")} (hidden from recipients)</span>
+            )}
+            {!!((draft.cc?.length ?? 0) + (draft.bcc?.length ?? 0)) && (
+              <span>
+                Up to{" "}
+                {eligible.length *
+                  ((draft.cc?.length ?? 0) + (draft.bcc?.length ?? 0))}{" "}
+                additional copies. Known do-not-email addresses are excluded at
+                delivery.
+              </span>
+            )}
             <span>
               {eligible.length} eligible ·{" "}
               {draft.recipientIds.length - eligible.length} excluded selected

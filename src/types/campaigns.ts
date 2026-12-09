@@ -30,6 +30,8 @@ export interface CampaignAttachment {
   type: string;
 }
 export interface CampaignInput {
+  cc?: string[];
+  bcc?: string[];
   name: string;
   description: string;
   productId: string;

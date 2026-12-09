@@ -219,6 +219,10 @@ export function CampaignDetail({
                     <dd>{sender?.email ?? "Not selected"}</dd>
                     <dt>Reply-to</dt>
                     <dd>{sender?.replyTo ?? "—"}</dd>
+                    <dt>CC</dt>
+                    <dd>{c.cc?.join(", ") || "—"}</dd>
+                    <dt>BCC</dt>
+                    <dd>{c.bcc?.join(", ") || "—"}</dd>
                     <dt>Subject</dt>
                     <dd>{c.subject || "Not set"}</dd>
                     <dt>Scheduled for</dt>

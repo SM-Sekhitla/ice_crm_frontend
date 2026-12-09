@@ -10,6 +10,18 @@ import type { Contact, Database, User } from "../types";
 import { can, canAccessProduct, scopeDatabase } from "./permissions";
 
 export const campaignSchema = z.object({
+  cc: z
+    .array(
+      z.string().trim().email("Enter valid CC email addresses.").toLowerCase(),
+    )
+    .max(20)
+    .default([]),
+  bcc: z
+    .array(
+      z.string().trim().email("Enter valid BCC email addresses.").toLowerCase(),
+    )
+    .max(20)
+    .default([]),
   name: z.string().trim().min(1, "Give your campaign a name.").max(100),
   description: z.string().trim().max(500),
   productId: z.string().min(1, "Choose a product."),
@@ -41,6 +53,8 @@ export const campaignSchema = z.object({
 export function newCampaign(productId = ""): CampaignInput {
   return {
     name: "",
+    cc: [],
+    bcc: [],
     description: "",
     productId,
     type: "Product Announcement",
