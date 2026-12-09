@@ -24,7 +24,6 @@ import {
   Search,
   Settings2,
   ShieldCheck,
-  Sparkles,
   Target,
   UserRound,
   Users,
@@ -293,25 +292,6 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
         </div>
         <div className="sidebar-bottom">
-          <div className="workspace-note">
-            <span>
-              <Sparkles size={15} />
-              Built for what’s next
-            </span>
-            <p>
-              One team. Every connection.
-              <br />
-              Real opportunities.
-            </p>
-            <button
-              onClick={() => {
-                setMobile(false);
-                setHelp(true);
-              }}
-            >
-              Your workspace guide <ArrowIcon />
-            </button>
-          </div>
           <Link
             to="/settings"
             onClick={() => setMobile(false)}
@@ -670,7 +650,4 @@ export function Shell({ children }: { children: ReactNode }) {
       </Modal>
     </div>
   );
-}
-function ArrowIcon() {
-  return <ChevronRight size={13} />;
 }

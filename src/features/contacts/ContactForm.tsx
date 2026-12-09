@@ -38,6 +38,15 @@ export function ContactForm({
     resolver: zodResolver(schema),
     defaultValues: {
       ...contactDefaults(contact),
+      ...(!contact
+        ? {
+            consent: true,
+            consentSource: "Staff-added contact",
+            consentDate: new Date().toLocaleDateString("en-CA", {
+              timeZone: "Africa/Johannesburg",
+            }),
+          }
+        : {}),
       productIds: db.associations
         .filter((a) => a.contactId === contact?.id)
         .map((a) => a.productId),
@@ -311,7 +320,10 @@ export function ContactForm({
               <input type="checkbox" {...register("consent")} />
               <span>
                 Email marketing consent
-                <small>Only enable if the contact has provided consent.</small>
+                <small>
+                  Enabled by default for staff-added contacts. Turn off if
+                  marketing email is not authorised.
+                </small>
               </span>
             </label>
             {watch("consent") && (

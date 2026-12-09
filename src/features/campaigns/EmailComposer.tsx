@@ -1,3 +1,4 @@
+import { CopyRecipients } from "./CopyRecipients";
 import { useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -27,10 +28,19 @@ import { sanitizeEmailHtml } from "./EmailPreview";
 export function EmailComposer({
   value,
   onChange,
+  cc = [],
+  bcc = [],
+  onCcChange,
+  onBccChange,
 }: {
+  cc?: string[];
+  bcc?: string[];
+  onCcChange?: (addresses: string[]) => void;
+  onBccChange?: (addresses: string[]) => void;
   value: string;
   onChange: (v: string) => void;
 }) {
+  const [copies, setCopies] = useState<"CC" | "BCC" | null>(null);
   const [link, setLink] = useState(false);
   const [image, setImage] = useState(false);
   const imageInput = useRef<HTMLInputElement>(null);
@@ -65,6 +75,32 @@ export function EmailComposer({
   }, [value, editor]);
   return (
     <>
+      <Modal
+        open={copies !== null}
+        onOpenChange={(open) => !open && setCopies(null)}
+        title={`${copies ?? "CC"} recipients`}
+        description={
+          copies === "BCC"
+            ? "Hidden from email recipients. Each address receives a copy of every personalised email."
+            : "Visible to email recipients. Each address receives a copy of every personalised email."
+        }
+      >
+        <div className="form-body">
+          {copies && (
+            <CopyRecipients
+              key={copies}
+              label={copies}
+              addresses={copies === "CC" ? cc : bcc}
+              onChange={(values) =>
+                copies === "CC" ? onCcChange?.(values) : onBccChange?.(values)
+              }
+            />
+          )}
+        </div>
+        <div className="modal-footer">
+          <Button onClick={() => setCopies(null)}>Done</Button>
+        </div>
+      </Modal>
       <div className="campaign-composer">
         <div
           className="campaign-editor-toolbar"
@@ -162,6 +198,26 @@ export function EmailComposer({
               </button>
             </Tip>
           ))}
+          <div className="campaign-copy-tools">
+            {onCcChange && (
+              <button
+                type="button"
+                aria-label="Edit CC recipients"
+                onClick={() => setCopies("CC")}
+              >
+                Cc{cc.length > 0 && <span>{cc.length}</span>}
+              </button>
+            )}
+            {onBccChange && (
+              <button
+                type="button"
+                aria-label="Edit BCC recipients"
+                onClick={() => setCopies("BCC")}
+              >
+                Bcc{bcc.length > 0 && <span>{bcc.length}</span>}
+              </button>
+            )}
+          </div>
         </div>
         <EditorContent editor={editor} />
         <div className="campaign-editor-footer">

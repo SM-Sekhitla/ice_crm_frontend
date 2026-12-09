@@ -9122,3 +9122,39 @@ button.portfolio-symbol:hover {
     margin-top: 0;
   }
 }
+
+.campaign-copy-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+.campaign-copy-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.campaign-copy-tools button:hover,
+.campaign-copy-tools button:focus-visible {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+.campaign-copy-tools span {
+  font-size: 10px;
+  color: var(--brand);
+}
+@media (max-width: 760px) {
+  .campaign-copy-tools button {
+    min-height: 40px;
+  }
+}

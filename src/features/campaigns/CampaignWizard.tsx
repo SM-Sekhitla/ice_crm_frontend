@@ -1,4 +1,3 @@
-import { CopyRecipients } from "./CopyRecipients";
 import { embeddedEmailImages } from "../../lib/email-images";
 import { SignatureManager } from "../signatures/SignatureManager";
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -701,26 +700,6 @@ export function CampaignWizard({
                     placeholder="A better way forward for {{company_name}}"
                   />
                 </label>
-                <div className="form-grid">
-                  <CopyRecipients
-                    label="CC"
-                    addresses={draft.cc ?? []}
-                    onChange={(value) => update("cc", value)}
-                  />
-                  <CopyRecipients
-                    label="BCC"
-                    addresses={draft.bcc ?? []}
-                    onChange={(value) => update("bcc", value)}
-                  />
-                </div>
-                {!!((draft.cc?.length ?? 0) + (draft.bcc?.length ?? 0)) && (
-                  <p className="callout">
-                    Each CC/BCC address receives a copy of every personalised
-                    email. {eligible.length} selected recipients means up to{" "}
-                    {eligible.length} copies per address. CC addresses are
-                    visible to recipients.
-                  </p>
-                )}
                 <div className="campaign-message-label">Email message *</div>
                 <Suspense
                   fallback={
@@ -730,6 +709,10 @@ export function CampaignWizard({
                   }
                 >
                   <EmailComposer
+                    cc={draft.cc ?? []}
+                    bcc={draft.bcc ?? []}
+                    onCcChange={(value) => update("cc", value)}
+                    onBccChange={(value) => update("bcc", value)}
                     value={draft.bodyHtml}
                     onChange={(value) => update("bodyHtml", value)}
                   />
