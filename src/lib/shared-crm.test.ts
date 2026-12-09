@@ -66,10 +66,13 @@ describe("shared CRM visibility", () => {
       expect(shared[key]).toEqual(db[key]);
     }
   });
-  it("keeps unrelated campaigns and administration history restricted", () => {
+  it("shares campaigns and recipient reports while restricting administration history", () => {
     const shared = scopeDatabase(db, user);
-    expect(shared.campaigns.map((item) => item.id)).toEqual(["own-campaign"]);
-    expect(shared.campaignRecipients).toEqual([]);
+    expect(shared.campaigns.map((item) => item.id)).toEqual([
+      "own-campaign",
+      "private-campaign",
+    ]);
+    expect(shared.campaignRecipients).toEqual(db.campaignRecipients);
     expect(shared.activities.map((item) => item.id)).toEqual([
       "shared-history",
     ]);

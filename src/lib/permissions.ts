@@ -34,9 +34,7 @@ export const canAccessProduct = (user: User, productId: string) =>
   user.role === "Super Admin" || user.productIds.includes(productId);
 export function scopeDatabase(db: Database, user: User): Database {
   if (user.role === "Super Admin") return db;
-  const campaigns = db.campaigns.filter(
-    (c) => canAccessProduct(user, c.productId) && c.createdBy === user.id,
-  );
+  const campaigns = db.campaigns;
   const campaignIds = new Set(campaigns.map((c) => c.id));
   return {
     ...db,
